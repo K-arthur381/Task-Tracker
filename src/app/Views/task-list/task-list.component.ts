@@ -13,7 +13,7 @@ import { AddNewTaskComponent } from '../add-new-task/add-new-task.component';
 })
 export class TaskListComponent implements OnInit{
   pageSize = 5; // items per page
-  filteredTasks:any;
+  filteredTasks: any[] = [];
 currentPage = 1;
 dataTable: any;
 TaskData:any;
@@ -64,26 +64,62 @@ loadTaskData() {
     });
   }
 
+// filteredTasksPaginated() {
+//   this.filteredTasks = this.TaskData.filter((task: any) => {
+//       const matchesProject = this.filter.project === '' || task.project.toLowerCase().includes(this.filter.project.toLowerCase());
+//       const matchesStatus = this.filter.status === '' || task.status === this.filter.status;
+//       const matchesPriority = this.filter.priority === '' || task.priority === this.filter.priority;
+
+//      const taskStart = new Date(task.startDate);
+//     const taskEnd = new Date(task.endDate); // Make sure you have task.endDate
+
+//     const filterStart = this.filter.startDate ? new Date(this.filter.startDate) : null;
+//     const filterEnd = this.filter.endDate ? new Date(this.filter.endDate) : null;
+
+//     const matchesDate =
+//       (!filterStart || taskStart >= filterStart || this.isSameDate(taskStart, filterStart)) &&
+//       (!filterEnd || taskEnd <= filterEnd || this.isSameDate(taskEnd, filterEnd));
+
+//     return matchesProject && matchesStatus && matchesPriority && matchesDate;
+//     });
+
+//   const start = (this.currentPage - 1) * this.pageSize;
+//   return this.filteredTasks.slice(start, start + this.pageSize);
+// }
+
 filteredTasksPaginated() {
   this.filteredTasks = this.TaskData.filter((task: any) => {
-      const matchesProject = this.filter.project === '' || task.project.toLowerCase().includes(this.filter.project.toLowerCase());
-      const matchesStatus = this.filter.status === '' || task.status === this.filter.status;
-      const matchesPriority = this.filter.priority === '' || task.priority === this.filter.priority;
 
-     const taskStart = new Date(task.startDate);
-    const taskEnd = new Date(task.endDate); // Make sure you have task.endDate
+    const matchesProject =
+      this.filter.project === '' ||
+      task.project.toLowerCase().includes(this.filter.project.toLowerCase());
 
-    const filterStart = this.filter.startDate ? new Date(this.filter.startDate) : null;
-    const filterEnd = this.filter.endDate ? new Date(this.filter.endDate) : null;
+    const matchesStatus =
+      this.filter.status === '' || task.status === this.filter.status;
+
+    const matchesPriority =
+      this.filter.priority === '' || task.priority === this.filter.priority;
+
+    const taskStart = new Date(task.startDate);
+    const taskEnd = new Date(task.endDate);
+
+    const filterStart = this.filter.startDate
+      ? new Date(this.filter.startDate)
+      : null;
+
+    const filterEnd = this.filter.endDate
+      ? new Date(this.filter.endDate)
+      : null;
 
     const matchesDate =
       (!filterStart || taskStart >= filterStart || this.isSameDate(taskStart, filterStart)) &&
       (!filterEnd || taskEnd <= filterEnd || this.isSameDate(taskEnd, filterEnd));
 
     return matchesProject && matchesStatus && matchesPriority && matchesDate;
-    });
+  });
 
   const start = (this.currentPage - 1) * this.pageSize;
+
   return this.filteredTasks.slice(start, start + this.pageSize);
 }
 
