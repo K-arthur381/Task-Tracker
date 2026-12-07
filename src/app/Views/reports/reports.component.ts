@@ -188,11 +188,11 @@ console.log(this.customEndDate,'fri',friday)
     worksheet.getCell(`A${startRow}`).alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
 
     worksheet.mergeCells(`C${startRow}:C${endRow}`);
-    worksheet.getCell(`C${startRow}`).value = userName;
+    worksheet.getCell(`C${startRow}`).value = pm;
     worksheet.getCell(`C${startRow}`).alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
 
     worksheet.mergeCells(`D${startRow}:D${endRow}`);
-    worksheet.getCell(`D${startRow}`).value = pm;
+    worksheet.getCell(`D${startRow}`).value = userName;
     worksheet.getCell(`D${startRow}`).alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
 
     worksheet.mergeCells(`E${startRow}:E${endRow}`);

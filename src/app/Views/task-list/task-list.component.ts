@@ -28,9 +28,21 @@ ngOnInit() {
   });
 }
 
-loadTaskData(){
-  this.TaskData=JSON.parse(localStorage.getItem('TaskListData') || '[]');  
-  this.TaskData.sort((a: any, b: any) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime());
+// loadTaskData(){
+//   this.TaskData=JSON.parse(localStorage.getItem('TaskListData') || '[]');  
+//   this.TaskData.sort((a: any, b: any) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime());
+// }
+loadTaskData() {
+  this.TaskData = JSON.parse(
+    localStorage.getItem('TaskListData') || '[]'
+  );
+
+  this.TaskData.sort((a: any, b: any) => {
+    const dateA = a.taskId.split('-')[1];
+    const dateB = b.taskId.split('-')[1];
+
+    return dateB.localeCompare(dateA);
+  });
 }
 
 // Delete task from TaskData and localStorage
